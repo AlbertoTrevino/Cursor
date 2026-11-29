@@ -211,7 +211,7 @@ Tres formas de uso:
 1. Abre una pestaña nueva en el servicio. Comprueba la sesión. Sin sesión → estado `sin_sesion`, sigue con el siguiente.
 2. Activa el modo Deep Research.
 3. **Comprueba en pantalla que el modo quedó activo.** Si no se puede activar o comprobar → `modo_no_disponible`, no envíes nada.
-4. Inserta el prompt de una sola vez, no tecla por tecla: en estos chats la tecla Enter envía el mensaje, y un salto de línea escrito como tecla puede mandar el prompt a medias.
+4. Inserta el prompt de una sola vez (con la línea de prefijo delante si la guía del servicio define una; el cuerpo es siempre el de `01-prompt.md`), no tecla por tecla: en estos chats la tecla Enter envía el mensaje, y un salto de línea escrito como tecla puede mandar el prompt a medias.
 5. **Antes de enviar, comprueba que el cuadro contiene el prompt completo** (que empieza y termina igual que `01-prompt.md`).
 6. Envía. Captura la URL de la conversación y escríbela en `estado.json` en ese mismo momento. Añade una línea a `uso.jsonl`.
 7. Espera hasta 90 segundos mirando qué pasa:
@@ -300,12 +300,13 @@ Investigado en la web el 2026-11-29. **Son pistas para orientarte, no hechos**: 
 | Claude | "+" abajo a la izquierda del cuadro → "Research"; aparece un indicador azul. La búsqueda web debe estar activa | Suele hacer preguntas con opciones clicables; no hay plan editable | 5–15 min, hasta 45 | Sin documentación oficial; terceros hablan de exportar a PDF/Word/Markdown, y de que el Markdown pierde las URL | Alta en activación, baja en extracción |
 | Gemini | "Deep Research" en el menú Herramientas / "+" del cuadro; lo han movido varias veces | Muestra un plan; hay que pulsar **"Start research"** | 5–10 min o más; aviso junto al chat, se abre con "View report" | Panel Canvas → "Share & export" → "Export to Docs" | Media |
 | Perplexity | "Deep Research" en el menú "+" de la barra, o escribiendo "/". En Pro/Max corre dentro de "Computer" | En consultas amplias hace preguntas; no hay plan que aprobar | 2–10 min | Descarga del reporte en **Markdown**, o PDF/DOCX | Alta |
-| Grok | **Dudoso.** Los botones DeepSearch/DeeperSearch parecen haberse retirado; hoy habría modos Auto/Fast/Expert/Heavy | Sin fuente actual | Sin fuente actual | Sin fuente actual | Baja |
+| Grok | **Sin botón: se le pide en el mensaje.** Yo le escribo "haz un deep search" y con eso se toma su tiempo investigando. Los botones DeepSearch/DeeperSearch parecen haberse retirado; habría modos Auto/Fast/Expert/Heavy | Sin fuente actual | Se toma su tiempo (lo he visto yo); sin cifra | Sin fuente actual | Media: es mi experiencia de uso |
 | DeepSeek | **No se encontró un modo Deep Research.** Hay botones DeepThink y Search, y un selector Instant/Expert | Sin fuente | Probablemente responde en el momento, no como trabajo largo | Sin fuente | Baja |
 
 Consecuencias para el diseño:
 
-- **Grok y DeepSeek pueden no tener un Deep Research real.** En la fase 1, mira qué ofrecen hoy. Si lo más profundo que tienen es un modo de razonamiento con búsqueda (Expert/Heavy en Grok, DeepThink + Search en DeepSeek), **pregúntame** si los quiero incluir así, etiquetados en la comparativa como "búsqueda con razonamiento, no Deep Research", o si los dejo fuera. No decidas tú.
+- **Grok va incluido y se activa por instrucción.** Su guía define una línea de prefijo (por ejemplo "Haz un deep search sobre lo siguiente:") que se antepone al prompt; el resto del prompt es idéntico al de los demás. Si hay un selector de modo, elige el más profundo disponible. Como no hay botón que comprobar antes de enviar, la comprobación es **después**: tiene que verse que busca fuentes y tarda minutos. Si contesta en segundos sin investigar, márcalo `modo_no_disponible`, no lo cuentes como reporte y dímelo. En la fase 1, prueba qué redacción del prefijo dispara la investigación de forma fiable.
+- **DeepSeek: no sé si tiene Deep Research.** En la fase 1, mira qué ofrece hoy. Si lo más profundo es DeepThink + Search, **pregúntame** si lo incluyo así, etiquetado en la comparativa como "búsqueda con razonamiento, no Deep Research", o si lo dejo fuera. No decidas tú.
 - **No abras URLs con `?q=<prompt>`.** Se reporta que en ChatGPT esa URL envía el prompt sola, antes de que puedas activar el modo. En Gemini el parámetro se ignora, y en Claude y Grok no es fiable. Abre la página limpia, activa el modo y luego inserta el prompt.
 - **ChatGPT y Gemini tienen un paso de plan.** El prompt no empieza a investigarse hasta que se aprueba. Compruébalo siempre tras enviar.
 - **Los servicios que responden en el momento** (posiblemente Grok y DeepSeek) pueden perder la respuesta si recargas o cierras la pestaña a medias. No los recargues mientras escriben.
